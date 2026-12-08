@@ -19,7 +19,7 @@ services:
       - prometheus_data:/prometheus
     restart: unless-stopped
     
-      blackbox-exporter:
+  blackbox-exporter:
     image: prom/blackbox-exporter:latest
     container_name: blackbox-exporter
     volumes:

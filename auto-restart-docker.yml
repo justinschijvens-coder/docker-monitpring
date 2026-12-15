@@ -1,0 +1,12 @@
+---
+- name: Docker container automatisch beheren
+  hosts: docker_servers
+  become: yes
+
+  tasks:
+    - name: Controleer en start Docker container
+      community.docker.docker_container:
+        name: mijn-container
+        image: nginx:latest
+        state: started
+        restart_policy: always
